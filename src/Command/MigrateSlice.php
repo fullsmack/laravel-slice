@@ -25,6 +25,7 @@ class MigrateSlice extends MigrateCommand
         {--path=* : The path(s) to the migrations files to be executed}
         {--realpath : Indicate any provided migration file paths are pre-resolved absolute paths}
         {--schema-path= : The path to a schema dump file}
+        {--schema-only : Only load the schema dump without running any migrations}
         {--pretend : Dump the SQL queries that would be run}
         {--seed : Indicates if the seed task should be re-run}
         {--seeder= : The class name of the root seeder}
@@ -204,6 +205,7 @@ class MigrateSlice extends MigrateCommand
                 '--force' => $this->option('force'),
                 '--realpath' => $this->option('realpath'),
                 '--schema-path' => $this->option('schema-path'),
+                '--schema-only' => $this->option('schema-only'),
                 '--pretend' => $this->option('pretend'),
                 '--seed' => $this->option('seed'),
                 '--seeder' => $this->option('seeder'),
