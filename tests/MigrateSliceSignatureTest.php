@@ -11,7 +11,7 @@ use Illuminate\Database\Console\Migrations\MigrateCommand;
 final class MigrateSliceSignatureTest extends TestCase
 {
     #[Test]
-    public function migrate_command_keeps_every_option_of_the_framework_migrate_command(): void
+    public function it_keeps_every_option_of_the_framework_migrate_command(): void
     {
         $frameworkSignature = (new \ReflectionProperty(MigrateCommand::class, 'signature'))->getDefaultValue();
 
