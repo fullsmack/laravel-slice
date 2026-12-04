@@ -11,7 +11,7 @@ use FullSmack\LaravelSlice\SliceRegistry;
 final class SliceRegistrySlicesWithConnectionsTest extends TestCase
 {
     #[Test]
-    public function slices_with_connections_returns_only_connection_slices(): void
+    public function it_returns_only_slices_with_connections(): void
     {
         $sliceWithConnection = (new Slice())
             ->setName('with-connection')
@@ -32,7 +32,7 @@ final class SliceRegistrySlicesWithConnectionsTest extends TestCase
     }
 
     #[Test]
-    public function slices_with_connections_returns_empty_when_none(): void
+    public function it_returns_empty_when_no_slices_have_connections(): void
     {
         $slice1 = (new Slice())->setName('slice-one');
         $slice2 = (new Slice())->setName('slice-two');
@@ -47,7 +47,7 @@ final class SliceRegistrySlicesWithConnectionsTest extends TestCase
     }
 
     #[Test]
-    public function slice_for_migration_path_returns_correct_slice(): void
+    public function it_finds_slice_for_migration_path(): void
     {
         $basePath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'test-project';
 
@@ -65,7 +65,7 @@ final class SliceRegistrySlicesWithConnectionsTest extends TestCase
     }
 
     #[Test]
-    public function slice_for_migration_path_returns_null_when_not_found(): void
+    public function it_returns_null_for_unknown_migration_path(): void
     {
         $basePath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'test-project';
 
@@ -83,7 +83,7 @@ final class SliceRegistrySlicesWithConnectionsTest extends TestCase
     }
 
     #[Test]
-    public function slices_with_connections_returns_multiple_when_available(): void
+    public function it_returns_multiple_slices_with_connections(): void
     {
         $slice1 = (new Slice())
             ->setName('slice-one')

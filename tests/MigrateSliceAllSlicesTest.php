@@ -30,7 +30,7 @@ final class MigrateSliceAllSlicesTest extends TestCase
     }
 
     #[Test]
-    public function cannot_use_slice_and_all_slices_together(): void
+    public function it_rejects_slice_and_all_slices_together(): void
     {
         $exitCode = Artisan::call('migrate', [
             '--slice' => 'test-slice',
@@ -44,7 +44,7 @@ final class MigrateSliceAllSlicesTest extends TestCase
     }
 
     #[Test]
-    public function all_slices_shows_message_when_no_slices_with_connections(): void
+    public function it_shows_message_when_no_slices_have_connections(): void
     {
         // Register a slice without a connection
         $slicePath = $this->tempPath . '/no-connection-slice';
@@ -67,7 +67,7 @@ final class MigrateSliceAllSlicesTest extends TestCase
     }
 
     #[Test]
-    public function all_slices_skips_slices_without_migration_directory(): void
+    public function it_skips_slices_without_migration_directory(): void
     {
         // Configure a secondary database connection
         config()->set('database.connections.secondary', [
