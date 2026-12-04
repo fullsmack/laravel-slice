@@ -81,14 +81,6 @@ class MakeTest extends TestMakeCommand
         return $this->sliceTestNamespace();
     }
 
-    /**
-     * @return array<array{
-     *  0: string,
-     *  1: string|null,
-     *  2: int,
-     *  3: string,
-     * }>
-     */
     protected function getOptions()
     {
         return array_merge(parent::getOptions(), [

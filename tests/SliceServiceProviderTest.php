@@ -210,7 +210,6 @@ final class SliceServiceProviderTest extends TestCase
         $provider = new class($this->app, $hooksCalled) extends SliceServiceProvider {
             /**
              * @var array<string>
-             * @phpstan-ignore property.onlyWritten
              */
             private array $hooksCalled;
 
