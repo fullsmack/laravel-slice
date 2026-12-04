@@ -50,7 +50,7 @@ final class ConnectionTest extends TestCase
     }
 
     #[Test]
-    public function uses_connection_trait_sets_model_connection(): void
+    public function it_sets_model_connection_with_uses_connection_trait(): void
     {
         ModelFake::useConnection('slice-database');
 
@@ -58,7 +58,7 @@ final class ConnectionTest extends TestCase
     }
 
     #[Test]
-    public function uses_connection_trait_initializes_model_with_connection(): void
+    public function it_initializes_model_connection_with_uses_connection_trait(): void
     {
         ModelFake::useConnection('slice-database');
 
@@ -68,7 +68,7 @@ final class ConnectionTest extends TestCase
     }
 
     #[Test]
-    public function bind_models_to_connection_sets_connection_on_models(): void
+    public function it_binds_models_to_connection(): void
     {
         $provider = (new SliceServiceProviderFake($this->app, 'model-binding-slice'))
             ->withConnection('slice-database', [ModelFake::class]);
@@ -94,7 +94,7 @@ final class ConnectionTest extends TestCase
     }
 
     #[Test]
-    public function with_connection_with_models_array_sets_connection_on_models(): void
+    public function it_sets_connection_on_models_passed_to_with_connection(): void
     {
         $provider = (new SliceServiceProviderFake($this->app, 'array-models-slice'))
             ->withConnection('slice-database', [ModelFake::class]);

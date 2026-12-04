@@ -31,7 +31,7 @@ final class TestSliceTest extends TestCase
     }
 
     #[Test]
-    public function errors_when_slice_not_registered(): void
+    public function it_errors_when_slice_not_registered(): void
     {
         $exitCode = Artisan::call('slice:test', [
             'sliceName' => 'non-existent-slice',
@@ -44,7 +44,7 @@ final class TestSliceTest extends TestCase
     }
 
     #[Test]
-    public function errors_when_slice_has_no_tests_directory(): void
+    public function it_errors_when_slice_has_no_tests_directory(): void
     {
         // Create slice path without tests directory
         $slicePath = $this->tempPath . '/no-tests-slice';

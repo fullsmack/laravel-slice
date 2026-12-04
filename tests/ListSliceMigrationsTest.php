@@ -30,7 +30,7 @@ final class ListSliceMigrationsTest extends TestCase
     }
 
     #[Test]
-    public function lists_all_registered_slices(): void
+    public function it_lists_all_registered_slices(): void
     {
         // Create slice paths with migrations directories
         $slice1Path = $this->tempPath . '/slice-one';
@@ -62,7 +62,7 @@ final class ListSliceMigrationsTest extends TestCase
     }
 
     #[Test]
-    public function shows_empty_message_when_no_slices(): void
+    public function it_shows_empty_message_when_no_slices(): void
     {
         $exitCode = Artisan::call('slice:list-migrations');
         $output = Artisan::output();
@@ -72,7 +72,7 @@ final class ListSliceMigrationsTest extends TestCase
     }
 
     #[Test]
-    public function correctly_identifies_migration_directories(): void
+    public function it_identifies_migration_directories(): void
     {
         // Create one slice with migrations, one without
         $sliceWithMigrations = $this->tempPath . '/with-migrations';
